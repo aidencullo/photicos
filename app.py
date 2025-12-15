@@ -3,8 +3,16 @@ import os
 
 app = Flask(__name__)
 
+# Get the directory where this script is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # Default photo path - can be configured via environment variable
-PHOTO_PATH = os.environ.get('PHOTO_PATH', 'photo.jpg')
+# If relative path is provided, make it relative to the script directory
+photo_path = os.environ.get('PHOTO_PATH', 'photo.jpg')
+if not os.path.isabs(photo_path):
+    PHOTO_PATH = os.path.join(BASE_DIR, photo_path)
+else:
+    PHOTO_PATH = photo_path
 
 @app.route('/')
 def serve_photo():
